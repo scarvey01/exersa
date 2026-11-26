@@ -48,3 +48,31 @@ input[type=date]{color-scheme:dark}
 @media(max-width:700px){.report-sheet{padding:22px 18px}.rp-stats{grid-template-columns:1fr 1fr}.rp-cols{grid-template-columns:1fr}.rp-head{flex-direction:column}.rp-brand{justify-items:start}}
 @page{margin:14mm 13mm}
 @media print{body{background:#fff!important}.sidebar,.topbar,.report-controls,.session-banner,#toast,dialog{display:none!important}.app{display:block!important;min-height:0}main{padding:0!important;max-width:none!important;margin:0!important}.report-sheet{box-shadow:none;border-radius:0;padding:0;max-width:none;margin:0}.rp-stats{grid-template-columns:repeat(4,1fr)!important}.rp-cols{grid-template-columns:1fr 1fr!important}.rp-cols:has(> div:only-child){grid-template-columns:1fr!important}}
+
+/* ===== Mobile & tablet ===== */
+button{touch-action:manipulation}.nav-more{font-style:normal}.auth-screen{min-height:100dvh}
+@media(max-width:900px){
+ .app{display:block}
+ .sidebar{position:sticky;top:0;z-index:40;height:auto;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--bg);border-right:0;border-bottom:1px solid var(--line)}
+ .brand{margin:0;font-size:17px}.brand-icon{width:30px;height:30px;flex-basis:30px}
+ .sidebar-bottom{display:flex;margin:0;padding:0;border:0;width:auto;min-width:0;gap:9px}.sidebar-bottom small{display:none}.sidebar-bottom b{display:block;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.profile-dot{width:32px;height:32px;flex:0 0 32px}
+ .sidebar nav{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);overflow:visible}
+ .nav-item{flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:7px 2px;font-size:10.5px;line-height:1.1;text-align:center;white-space:nowrap;border-radius:10px}.nav-item span{width:auto;font-size:19px;line-height:1}.nav-item.active{box-shadow:none;color:var(--accent)}.nav-more{display:none}
+ main{padding:18px 16px calc(92px + env(safe-area-inset-bottom))}
+ .topbar{flex-direction:column;align-items:stretch;gap:14px;margin-bottom:20px}.topbar h1{font-size:25px;margin-top:4px}.top-actions{display:grid;grid-template-columns:auto 1fr;gap:8px}
+ .primary,.secondary{min-height:44px}.panel{padding:16px}.panel-title{flex-wrap:wrap;gap:8px}
+ .session-banner{bottom:calc(74px + env(safe-area-inset-bottom))}body.has-banner main{padding-bottom:calc(160px + env(safe-area-inset-bottom))}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px}
+ dialog{width:min(570px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow-y:auto;padding:18px}
+ .dialog-actions,.page-actions{flex-direction:column-reverse;align-items:stretch}.dialog-actions button,.page-actions button{width:100%;min-height:44px;margin:0!important}.dialog-actions .danger,.page-actions .danger{margin:0}
+ .timer{font-size:38px;margin:18px 0}
+ .piece-card{padding:14px}.piece-head{flex-wrap:nowrap;gap:10px}.piece-head .item-info{flex:1 1 auto;min-width:0}.piece-head>.tag{display:none}.meta-status{display:inline}.btn-sm{flex:0 0 auto}.star{width:40px;height:40px;flex-basis:40px}.prof-checks{gap:2px 14px}.prof-check,.inline-check{min-height:36px}
+ .item-card{flex-wrap:wrap}.section-actions{align-items:center}.section-actions label{min-width:0}
+ .tool-card .tool-row>label{flex:1 1 110px}.tool-card .tool-row>label input,.tool-card .tool-row>label select{width:100%}.tool-card button{min-height:44px}.tool-options{display:grid;grid-template-columns:1fr 1fr}
+ .report-hint{text-align:left}.rp-hbar{grid-template-columns:78px 1fr 54px}.rp-prof{min-width:0}.rp-table td,.rp-table th{padding-left:5px;padding-right:5px}.rp-table{font-size:12px}
+}
+@media(min-width:480px) and (max-width:900px){.nav-more{display:inline}.nav-item{font-size:11.5px}}
+@media(max-width:900px) and (max-height:480px) and (orientation:landscape){.sidebar{position:static}}
+@media(max-width:380px){.nav-item{font-size:9.5px}.cards{gap:10px}.top-actions{grid-template-columns:1fr 1fr}}
+
+.meta-status{display:none}
