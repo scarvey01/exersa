@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exersa</title><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="style.css">
+<style>
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px}.tool-card{background:var(--panel, #17191d);border:1px solid var(--border, #30343b);border-radius:14px;padding:20px;min-width:0}.tool-card h2{font-size:17px;margin:0 0 6px}.tool-card p,.tool-muted{color:var(--muted,#9ca3af);font-size:13px;line-height:1.5}.tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.tool-card input,.tool-card select{max-width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--border,#363b43);background:var(--input,#101216);color:inherit}.tool-card button{cursor:pointer}.tool-readout{font-size:34px;font-weight:650;letter-spacing:-1px;margin:14px 0}.tool-result{padding:12px;border-radius:9px;background:var(--surface,#20242a);margin-top:12px;min-height:44px}.tool-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tool-options button{padding:9px 12px;border-radius:8px;border:1px solid var(--border,#444);background:transparent;color:inherit}.tool-options button:disabled{opacity:.7}.tool-primary{padding:9px 14px;border:0;border-radius:8px;background:var(--accent,#e5e7eb);color:#111;font-weight:600}.tool-secondary{padding:9px 14px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:inherit}.tool-wide{grid-column:1/-1}.tool-card label{font-size:12px;color:var(--muted,#9ca3af);display:flex;flex-direction:column;gap:5px}.tool-note{font-size:12px;color:var(--muted,#9ca3af);margin-top:8px}
+.metro-visual{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,20px);padding:26px 12px 20px;margin:12px 0 4px;border-radius:12px;background:var(--surface,#20242a);min-height:88px}
+.metro-dot{width:clamp(15px,3vw,22px);height:clamp(15px,3vw,22px);border-radius:50%;background:#555b65;opacity:.55;box-shadow:0 0 0 1px #ffffff12;transition:background .08s ease,opacity .08s ease,transform .08s ease,box-shadow .08s ease}
+.metro-dot.active{background:#f5f5f5;opacity:1;transform:scale(1.28);box-shadow:0 0 18px #ffffff80}
+.metro-dot.downbeat.active{background:#fff;box-shadow:0 0 0 5px #ffffff20,0 0 24px #ffffffaa}
+.metro-beat-label{text-align:center;font-size:13px;color:var(--muted,#9ca3af);font-variant-numeric:tabular-nums;margin-top:4px}
+.tuner-gauge{position:relative;width:min(100%,310px);height:150px;margin:20px auto 10px;overflow:hidden}
+.tuner-gauge:before{content:"";position:absolute;width:260px;height:260px;left:50%;top:12px;transform:translateX(-50%);border:9px solid var(--border,#363b43);border-bottom-color:transparent;border-radius:50%;box-sizing:border-box}
+.tuner-gauge:after{content:"";position:absolute;left:50%;top:18px;width:2px;height:12px;background:#22c55e;transform:translateX(-50%)}
+.tuner-needle{position:absolute;left:calc(50% - 1px);bottom:4px;width:2px;height:119px;background:var(--text,#f5f5f5);transform-origin:50% 100%;transform:rotate(0deg);transition:transform .12s ease-out;z-index:2}
+.tuner-needle:after{content:"";position:absolute;bottom:-6px;left:-5px;width:12px;height:12px;border-radius:50%;background:var(--text,#f5f5f5)}
+.tuner-gauge-labels{display:flex;justify-content:space-between;position:absolute;bottom:0;left:8px;right:8px;color:var(--muted,#9ca3af);font-size:11px}
+.tuner-center-label{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--muted,#9ca3af);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+@media(max-width:700px){.tool-card{padding:16px}}
+</style></head>
+<body>
+<section id="auth-screen" class="auth-screen">
+  <div class="auth-card"><img src="mastery-mark.png" alt="Exersa" class="auth-logo"><h1>Exersa</h1><p>Build a practice habit. Track your craft.</p>
+    <div class="auth-tabs"><button id="signup-tab" class="primary">Create account</button><button id="login-tab" class="secondary">Sign in</button></div>
+    <form id="signup-form"><label>Display name<input name="name" required placeholder="Your name"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters"></label><div class="auth-instruments"><b>Your instruments</b><div id="instrument-choices"></div></div><button class="primary auth-submit">Create account</button></form>
+    <form id="login-form" class="hidden"><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required></label><button class="primary auth-submit">Sign in</button></form><div id="auth-message"></div>
+    <small class="auth-disclaimer">Accounts in this prototype are stored locally in this browser and aren't securely authenticated or synced between devices.</small>
+  </div>
+</section>
+<div class="app hidden" id="app-shell">
+<aside class="sidebar">
+  <div class="brand"><img class="brand-icon" src="mastery-mark.png" alt="Exersa logo"><span>Exersa</span></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav>
+    <button class="nav-item active" data-view="dashboard"><span>◫</span> Overview</button>
+    <button class="nav-item" data-view="sessions"><span>◷</span> Sessions</button>
+    <button class="nav-item" data-view="repertoire"><span>♫</span> Repertoire</button>
+    <button class="nav-item" data-view="journal"><span>▤</span> Journal</button>
+    <button class="nav-item" data-view="statistics"><span>▥</span> Statistics</button>
+    <button class="nav-item" data-view="tools"><span>⌁</span> Practice tools</button>
+  </nav>
+  <button class="sidebar-bottom profile-switch" id="profile-button"><div class="profile-dot">M</div><div><b id="profile-name">My Practice</b><small>Account · instruments</small></div></button>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">YOUR MUSIC, YOUR PROGRESS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="secondary" id="manage-instruments">Instruments</button><button class="primary" id="start-header">＋ Start session</button></div></header>
+<div id="content"></div>
+</main>
+<div class="session-banner hidden" id="session-banner" role="status"><button type="button" class="banner-main" id="banner-open"><span class="banner-dot"></span><span class="banner-text"><b id="banner-label">Practicing</b><small id="banner-sub">tap to return</small></span><span class="banner-time" id="banner-time">00:00</span></button><button type="button" class="secondary banner-btn" id="banner-toggle">Pause</button></div>
+</div>
+<dialog id="instrument-dialog"><form id="instrument-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR SETUP</div><h2>Manage instruments</h2></div><button type="button" class="close" id="close-instruments">×</button></div><p class="small-muted">Select the instruments you practice or add your own.</p><div id="instrument-manager"></div><div class="section-actions"><input id="new-instrument" placeholder="Add an instrument"><button type="button" class="secondary" id="add-instrument">Add</button></div><div class="dialog-actions"><button class="primary" type="button" id="save-instruments">Save</button></div></form></dialog>
+<dialog id="session-dialog">
+<form id="session-form" method="dialog">
+<div class="dialog-head"><div><div class="eyebrow">PRACTICE SESSION</div><h2 id="dialog-title">Start practicing</h2></div><button type="button" class="close" id="close-dialog">×</button></div>
+<div class="timer" id="timer">00:00:00</div>
+<div class="timer-hint hidden" id="timer-hint"></div>
+<div class="timer-setup" id="timer-setup">
+<div class="mode-switch" id="timer-mode" role="group" aria-label="Timer type"><button type="button" data-mode="up" class="active">Count up</button><button type="button" data-mode="down">Countdown</button></div>
+<div class="countdown-setup hidden" id="countdown-setup"><div class="chips"><button type="button" data-min="10">10</button><button type="button" data-min="15">15</button><button type="button" data-min="25" class="on">25</button><button type="button" data-min="30">30</button><button type="button" data-min="45">45</button><button type="button" data-min="60">60</button></div><label class="cd-field">Minutes<input id="cd-minutes" type="number" min="1" max="240" value="25"></label><small class="small-muted">An alarm sounds when time is up.</small></div>
+</div>
+<div class="form-grid">
+<label>Instrument<select name="instrument" required></select></label>
+<label>Focus<select name="category"><option>Technique</option><option>Repertoire</option><option>Reading</option><option>Theory</option><option>Ear training</option><option>Improvisation</option><option>Other</option></select></label>
+<div class="full rep-picker"><span class="rep-title">Repertoire (optional)</span><div id="rep-picker-list"></div></div>
+<label class="full">Session title (optional)<input name="title" placeholder="Defaults to your selected repertoire"></label>
+<label class="full">Session notes<textarea name="notes" rows="3" placeholder="What went well? What needs work?"></textarea></label>
+</div>
+<div class="dialog-actions"><button class="secondary" type="button" id="manual-toggle">Log a past session</button><button class="danger hidden" type="button" id="discard-session">Discard</button><button class="secondary finish hidden" type="button" id="finish-session">Finish &amp; save</button><button class="primary" type="button" id="timer-action">Start timer</button><button class="primary hidden" type="button" id="save-manual">Save session</button></div>
+</form>
+</dialog>
+<dialog id="confirm-dialog"><p id="confirm-message"></p><div class="dialog-actions"><button type="button" class="secondary" id="confirm-cancel">Cancel</button><button type="button" class="primary" id="confirm-ok">Confirm</button></div></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<script src="app.js"></script>
+</body></html>
