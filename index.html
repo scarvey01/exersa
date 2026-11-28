@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d10">
-<title>Exersa</title><link rel="icon" type="image/png" href="favicon.png"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("exersa-theme")||"dark",l=t==="light"||(t==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d10">
+<title>Exersa</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Exersa"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v=7">
 <style>
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px}.tool-card{background:var(--panel, #17191d);border:1px solid var(--border, #30343b);border-radius:14px;padding:20px;min-width:0}.tool-card h2{font-size:17px;margin:0 0 6px}.tool-card p,.tool-muted{color:var(--muted,#9ca3af);font-size:13px;line-height:1.5}.tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.tool-card input,.tool-card select{max-width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--border,#363b43);background:var(--input,#101216);color:inherit}.tool-card button{cursor:pointer}.tool-readout{font-size:34px;font-weight:650;letter-spacing:-1px;margin:14px 0}.tool-result{padding:12px;border-radius:9px;background:var(--surface,#20242a);margin-top:12px;min-height:44px}.tool-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tool-options button{padding:9px 12px;border-radius:8px;border:1px solid var(--border,#444);background:transparent;color:inherit}.tool-options button:disabled{opacity:.7}.tool-primary{padding:9px 14px;border:0;border-radius:8px;background:var(--accent,#e5e7eb);color:#111;font-weight:600}.tool-secondary{padding:9px 14px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:inherit}.tool-wide{grid-column:1/-1}.tool-card label{font-size:12px;color:var(--muted,#9ca3af);display:flex;flex-direction:column;gap:5px}.tool-note{font-size:12px;color:var(--muted,#9ca3af);margin-top:8px}
 .metro-visual{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,20px);padding:26px 12px 20px;margin:12px 0 4px;border-radius:12px;background:var(--surface,#20242a);min-height:88px}
@@ -38,12 +38,13 @@
     <button class="nav-item" data-view="repertoire"><span>♫</span> Repertoire</button>
     <button class="nav-item" data-view="journal"><span>▤</span> Journal</button>
     <button class="nav-item" data-view="statistics"><span>▥</span> Statistics</button>
-    <button class="nav-item" data-view="tools"><span>⌁</span> Practice<i class="nav-more"> tools</i></button>
+    <button class="nav-item" data-view="tools"><span>⌁</span><em class="nl">Practice<i class="nav-more"> tools</i></em></button>
   </nav>
-  <button class="sidebar-bottom profile-switch" id="profile-button"><div class="profile-dot">M</div><div><b id="profile-name">My Practice</b><small>Account · instruments</small></div></button>
+  <button class="sidebar-bottom profile-switch" id="profile-button"><div class="profile-dot">M</div><div><b id="profile-name">My Practice</b><small>Settings</small></div></button>
 </aside>
 <main>
 <header class="topbar"><div><div class="eyebrow">YOUR MUSIC, YOUR PROGRESS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="secondary" id="manage-instruments">Instruments</button><button class="primary" id="start-header">＋ Start session</button></div></header>
+<div id="reminder-bar" class="reminder-bar hidden" role="status"></div>
 <div id="content"></div>
 </main>
 <div class="session-banner hidden" id="session-banner" role="status"><button type="button" class="banner-main" id="banner-open"><span class="banner-dot"></span><span class="banner-text"><b id="banner-label">Practicing</b><small id="banner-sub">tap to return</small></span><span class="banner-time" id="banner-time">00:00</span></button><button type="button" class="secondary banner-btn" id="banner-toggle">Pause</button></div>
@@ -70,5 +71,5 @@
 </dialog>
 <dialog id="confirm-dialog"><p id="confirm-message"></p><div class="dialog-actions"><button type="button" class="secondary" id="confirm-cancel">Cancel</button><button type="button" class="primary" id="confirm-ok">Confirm</button></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=7"></script>
 </body></html>
