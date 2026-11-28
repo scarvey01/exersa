@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><script>try{var t=localStorage.getItem("exersa-theme")||"dark",l=t==="light"||(t==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d10">
-<title>Exersa</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Exersa"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v=8">
+<meta charset="utf-8"><script>try{if(localStorage.getItem("exersa-current-user"))document.documentElement.classList.add("has-session")}catch(e){}</script><script>try{var t=localStorage.getItem("exersa-theme")||"dark",l=t==="light"||(t==="system"&&matchMedia("(prefers-color-scheme: light)").matches);document.documentElement.dataset.theme=l?"light":"dark"}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0d10">
+<title>Exersa: practice tracker for musicians</title><meta name="description" content="Log your practice, track your repertoire and build a daily habit. Timer, goals, streaks, metronome, tuner and free PDF reports for your teacher."><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Exersa"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="style.css?v=41">
 <style>
 .tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:18px}.tool-card{background:var(--panel, #17191d);border:1px solid var(--border, #30343b);border-radius:14px;padding:20px;min-width:0}.tool-card h2{font-size:17px;margin:0 0 6px}.tool-card p,.tool-muted{color:var(--muted,#9ca3af);font-size:13px;line-height:1.5}.tool-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:12px}.tool-card input,.tool-card select{max-width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--border,#363b43);background:var(--input,#101216);color:inherit}.tool-card button{cursor:pointer}.tool-readout{font-size:34px;font-weight:650;letter-spacing:-1px;margin:14px 0}.tool-result{padding:12px;border-radius:9px;background:var(--surface,#20242a);margin-top:12px;min-height:44px}.tool-options{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tool-options button{padding:9px 12px;border-radius:8px;border:1px solid var(--border,#444);background:transparent;color:inherit}.tool-options button:disabled{opacity:.7}.tool-primary{padding:9px 14px;border:0;border-radius:8px;background:var(--accent,#e5e7eb);color:#111;font-weight:600}.tool-secondary{padding:9px 14px;border:1px solid var(--border,#444);border-radius:8px;background:transparent;color:inherit}.tool-wide{grid-column:1/-1}.tool-card label{font-size:12px;color:var(--muted,#9ca3af);display:flex;flex-direction:column;gap:5px}.tool-note{font-size:12px;color:var(--muted,#9ca3af);margin-top:8px}
 .metro-visual{display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,20px);padding:26px 12px 20px;margin:12px 0 4px;border-radius:12px;background:var(--surface,#20242a);min-height:88px}
@@ -20,11 +20,46 @@
 @media(max-width:700px){.tool-card{padding:16px}}
 </style></head>
 <body>
-<section id="auth-screen" class="auth-screen">
-  <div class="auth-card"><img src="mastery-mark.png" alt="Exersa" class="auth-logo"><h1>Exersa</h1><p>Build a practice habit. Track your craft.</p>
+<a class="skip-link" href="#main-start">Skip to main content</a>
+<div id="landing" class="landing">
+<header class="ld-nav"><div class="ld-brand"><img src="mastery-mark.png" alt="" width="34" height="34"><span>Exersa</span></div><div class="ld-nav-actions"><button type="button" class="secondary" data-auth="signin">Sign in</button><button type="button" class="primary" data-auth="signup">Get started</button></div></header>
+<main id="landing-main">
+<section class="ld-hero" id="main-start" tabindex="-1">
+<div class="ld-hero-text"><div class="eyebrow">FOR MUSICIANS</div><h1>Practice with purpose.</h1><p class="ld-lead">Exersa helps you log every session, grow your repertoire and watch the progress add up. Free to start, on your phone or computer.</p><div class="ld-cta"><button type="button" class="primary ld-big" data-auth="signup">Get started free</button><button type="button" class="secondary ld-big" data-auth="signin">Sign in</button></div><p class="ld-note">No credit card. Install it on your home screen like an app.</p></div>
+<div class="ld-shots" aria-label="Screenshots of Exersa"><div class="ld-phone ld-p1"><img src="images/app-repertoire.webp" alt="Repertoire screen with proficiency checklists and focus pieces" width="260" height="520" loading="lazy"></div><div class="ld-phone ld-p2"><img src="images/app-overview.webp" alt="Overview screen with practice streak, weekly chart and daily goal" width="260" height="520"></div><div class="ld-phone ld-p3"><img src="images/app-tools.webp" alt="Practice tools screen with a metronome" width="260" height="520" loading="lazy"></div></div>
+</section>
+<section class="ld-section" aria-labelledby="ld-feat"><div class="eyebrow">WHAT YOU GET</div><h2 id="ld-feat">Everything for a daily practice habit</h2>
+<div class="ld-grid">
+<article class="ld-card"><h3>A timer that stays with you</h3><p>Count up, or set a countdown with an alarm. It keeps running while you browse other pages and use the tools.</p></article>
+<article class="ld-card"><h3>Track every piece</h3><p>Check off proficiency milestones for each piece and star the focus pieces you're working on right now.</p></article>
+<article class="ld-card"><h3>Goals and streaks</h3><p>Set a daily goal, keep your streak alive and see a plain-language summary of your week.</p></article>
+<article class="ld-card"><h3>Tools built in</h3><p>A metronome, tuner, ear training and a practice generator, all next to your log.</p></article>
+<article class="ld-card"><h3>Reports for your teacher</h3><p>Make a clean PDF of your practice in a few taps and send it before your lesson. Always free.</p></article>
+<article class="ld-card"><h3>Your journal</h3><p>Write down what clicked, what was hard and what to tackle next.</p></article>
+</div></section>
+<section class="ld-section" aria-labelledby="ld-plans"><div class="eyebrow">PLANS</div><h2 id="ld-plans">Start free. Upgrade when you want the full studio.</h2>
+<div class="ld-plans">
+<article class="ld-plan"><div class="ld-plan-head"><h3>Standard</h3><span class="tag">Free</span></div><p class="ld-plan-sub">Everything you need to build the habit.</p>
+<ul class="ld-list"><li>Count-up and countdown timer with alarm</li><li>Repertoire with proficiency checklists</li><li>Focus pieces, goals and streaks</li><li>Journal, stats and weekly summary</li><li>Metronome, tuner and ear training</li><li>Free PDF progress reports</li><li>Export and download your data</li></ul></article>
+<article class="ld-plan ld-premium"><div class="ld-plan-head"><h3>Premium</h3><span class="tag">Coming soon</span></div><p class="ld-plan-sub">Everything in Standard, plus:</p>
+<ul class="ld-list"><li>Score Studio: import, annotate and mark up PDF sheet music</li><li>Interactive Theory Lab and Circle of Fifths (preview in the app now)</li><li>Scale and Fingering Library</li><li>Sight-Reading Trainer</li><li>Study decks and flashcards</li><li>Score-linked practice and passage goals</li><li>Cloud sync and offline access</li></ul>
+<div class="ld-prices"><div><b>$4</b><span>/month</span><small>Student Premium</small></div><div><b>$10</b><span>/month</span><small>Non-student Premium</small></div></div></article>
+</div></section>
+<section class="ld-section ld-faq" aria-labelledby="ld-faq"><div class="eyebrow">QUESTIONS</div><h2 id="ld-faq">Good to know</h2>
+<details><summary>Is Standard really free?</summary><p>Yes. The timer, repertoire, journal, stats, tools and PDF reports are free.</p></details>
+<details><summary>Where is my data stored?</summary><p>For now, on your own device, in your browser. Use Export backup in Settings now and then. Syncing across devices is planned and will come with Premium.</p></details>
+<details><summary>Can I use it on my phone?</summary><p>Yes. Open Exersa in your phone's browser and add it to your home screen. It opens full-screen and works offline.</p></details>
+<details><summary>Found a bug or have an idea?</summary><p>Email <a href="mailto:Leelandb178@gmail.com?subject=Exersa%20feedback">Leelandb178@gmail.com</a>. I read everything.</p></details>
+</section>
+<section class="ld-final"><h2>Ready to practice?</h2><button type="button" class="primary ld-big" data-auth="signup">Create your free account</button></section>
+</main>
+<footer class="ld-foot"><span>Exersa</span><a href="licenses/Bravura-OFL.txt">Music symbols: Bravura (SIL OFL)</a><a href="mailto:Leelandb178@gmail.com?subject=Exersa%20feedback">Report a bug: Leelandb178@gmail.com</a></footer>
+</div>
+<section id="auth-screen" class="auth-screen hidden">
+  <div class="auth-card"><button type="button" class="link-btn auth-back" id="auth-back">← Back to home</button><img src="mastery-mark.png" alt="Exersa" class="auth-logo"><h1>Exersa</h1><p>Build a practice habit. Track your craft.</p>
     <div class="auth-tabs"><button id="signup-tab" class="primary">Create account</button><button id="login-tab" class="secondary">Sign in</button></div>
     <form id="signup-form"><label>Display name<input name="name" required placeholder="Your name"></label><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" minlength="6" required placeholder="At least 6 characters"></label><div class="auth-instruments"><b>Your instruments</b><div id="instrument-choices"></div></div><button class="primary auth-submit">Create account</button></form>
-    <form id="login-form" class="hidden"><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required></label><button class="primary auth-submit">Sign in</button></form><div id="auth-message"></div>
+    <form id="login-form" class="hidden"><label>Email<input name="email" type="email" required placeholder="you@example.com"></label><label>Password<input name="password" type="password" required></label><button class="primary auth-submit">Sign in</button></form><div id="auth-message" role="alert"></div>
     <small class="auth-disclaimer">Accounts in this prototype are stored locally in this browser and aren't securely authenticated or synced between devices.</small>
   </div>
 </section>
@@ -32,28 +67,29 @@
 <aside class="sidebar">
   <div class="brand"><img class="brand-icon" src="mastery-mark.png" alt="Exersa logo"><span>Exersa</span></div>
   <div class="nav-label">WORKSPACE</div>
-  <nav>
-    <button class="nav-item active" data-view="dashboard"><span>◫</span> Overview</button>
-    <button class="nav-item" data-view="sessions"><span>◷</span> Sessions</button>
-    <button class="nav-item" data-view="repertoire"><span>♫</span> Repertoire</button>
-    <button class="nav-item" data-view="journal"><span>▤</span> Journal</button>
-    <button class="nav-item" data-view="statistics"><span>▥</span> Statistics</button>
-    <button class="nav-item" data-view="tools"><span>⌁</span><em class="nl">Practice<i class="nav-more"> tools</i></em></button>
+  <nav aria-label="Main">
+    <button class="nav-item active" data-view="dashboard"><span aria-hidden="true">◫</span> Overview</button>
+    <button class="nav-item" data-view="sessions"><span aria-hidden="true">◷</span> Sessions</button>
+    <button class="nav-item" data-view="repertoire"><span aria-hidden="true">♫</span> Repertoire</button>
+    <button class="nav-item" data-view="journal"><span aria-hidden="true">▤</span> Journal</button>
+    <button class="nav-item" data-view="statistics"><span aria-hidden="true">▥</span> Statistics</button>
+    <button class="nav-item" data-view="tools"><span aria-hidden="true">⌁</span><em class="nl">Practice<i class="nav-more"> tools</i></em></button>
+    <button class="nav-item" data-view="theory"><span aria-hidden="true">♯</span>Theory</button>
   </nav>
   <button class="sidebar-bottom profile-switch" id="profile-button"><div class="profile-dot">M</div><div><b id="profile-name">My Practice</b><small>Settings</small></div></button>
 </aside>
 <main>
-<header class="topbar"><div><div class="eyebrow">YOUR MUSIC, YOUR PROGRESS</div><h1 id="page-title">Overview</h1></div><div class="top-actions"><button class="secondary" id="manage-instruments">Instruments</button><button class="primary" id="start-header">＋ Start session</button></div></header>
+<header class="topbar"><div><div class="eyebrow">YOUR MUSIC, YOUR PROGRESS</div><h1 id="page-title" tabindex="-1">Overview</h1></div><div class="top-actions"><button class="secondary" id="manage-instruments">Instruments</button><button class="primary" id="start-header">＋ Start session</button></div></header>
 <div id="reminder-bar" class="reminder-bar hidden" role="status"></div>
-<div id="content"></div>
+<div id="content" tabindex="-1"></div>
 </main>
-<div class="session-banner hidden" id="session-banner" role="status"><button type="button" class="banner-main" id="banner-open"><span class="banner-dot"></span><span class="banner-text"><b id="banner-label">Practicing</b><small id="banner-sub">tap to return</small></span><span class="banner-time" id="banner-time">00:00</span></button><button type="button" class="secondary banner-btn" id="banner-toggle">Pause</button></div>
+<div class="session-banner hidden" id="session-banner"><button type="button" class="banner-main" id="banner-open"><span class="banner-dot"></span><span class="banner-text"><b id="banner-label">Practicing</b><small id="banner-sub">tap to return</small></span><span class="banner-time" id="banner-time">00:00</span></button><button type="button" class="secondary banner-btn" id="banner-toggle">Pause</button></div>
 </div>
-<dialog id="instrument-dialog"><form id="instrument-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR SETUP</div><h2>Manage instruments</h2></div><button type="button" class="close" id="close-instruments">×</button></div><p class="small-muted">Select the instruments you practice or add your own.</p><div id="instrument-manager"></div><div class="section-actions"><input id="new-instrument" placeholder="Add an instrument"><button type="button" class="secondary" id="add-instrument">Add</button></div><div class="dialog-actions"><button class="primary" type="button" id="save-instruments">Save</button></div></form></dialog>
-<dialog id="session-dialog">
+<dialog id="instrument-dialog" aria-labelledby="inst-title"><form id="instrument-form" method="dialog"><div class="dialog-head"><div><div class="eyebrow">YOUR SETUP</div><h2 id="inst-title">Manage instruments</h2></div><button type="button" class="close" id="close-instruments" aria-label="Close">×</button></div><p class="small-muted">Select the instruments you practice or add your own.</p><div id="instrument-manager"></div><div class="section-actions"><input id="new-instrument" placeholder="Add an instrument" aria-label="Add an instrument"><button type="button" class="secondary" id="add-instrument">Add</button></div><div class="dialog-actions"><button class="primary" type="button" id="save-instruments">Save</button></div></form></dialog>
+<dialog id="session-dialog" aria-labelledby="dialog-title">
 <form id="session-form" method="dialog">
-<div class="dialog-head"><div><div class="eyebrow">PRACTICE SESSION</div><h2 id="dialog-title">Start practicing</h2></div><button type="button" class="close" id="close-dialog">×</button></div>
-<div class="timer" id="timer">00:00:00</div>
+<div class="dialog-head"><div><div class="eyebrow">PRACTICE SESSION</div><h2 id="dialog-title">Start practicing</h2></div><button type="button" class="close" id="close-dialog" aria-label="Close">×</button></div>
+<div class="timer" id="timer" role="timer" aria-live="off">00:00:00</div>
 <div class="timer-hint hidden" id="timer-hint"></div>
 <div class="timer-setup" id="timer-setup">
 <div class="mode-switch" id="timer-mode" role="group" aria-label="Timer type"><button type="button" data-mode="up" class="active">Count up</button><button type="button" data-mode="down">Countdown</button></div>
@@ -69,7 +105,8 @@
 <div class="dialog-actions"><button class="secondary" type="button" id="manual-toggle">Log a past session</button><button class="danger hidden" type="button" id="discard-session">Discard</button><button class="secondary finish hidden" type="button" id="finish-session">Finish &amp; save</button><button class="primary" type="button" id="timer-action">Start timer</button><button class="primary hidden" type="button" id="save-manual">Save session</button></div>
 </form>
 </dialog>
-<dialog id="confirm-dialog"><p id="confirm-message"></p><div class="dialog-actions"><button type="button" class="secondary" id="confirm-cancel">Cancel</button><button type="button" class="primary" id="confirm-ok">Confirm</button></div></dialog>
-<div id="toast" popover="manual" role="status"></div>
-<script src="app.js?v=8"></script>
+<dialog id="confirm-dialog" role="alertdialog" aria-describedby="confirm-message"><p id="confirm-message"></p><div class="dialog-actions"><button type="button" class="secondary" id="confirm-cancel">Cancel</button><button type="button" class="primary" id="confirm-ok">Confirm</button></div></dialog>
+<div id="toast" popover="manual" role="status" aria-live="polite"></div>
+<div id="sr-announce" class="sr-only" role="status" aria-live="polite"></div>
+<script src="app.js?v=41"></script>
 </body></html>
