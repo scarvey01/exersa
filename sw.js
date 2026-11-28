@@ -1,7 +1,7 @@
 // Exersa service worker: makes the app work offline.
 // Change CACHE_VERSION when you upload a new version so people get fresh files.
-const CACHE_VERSION = "exersa-v7";
-const CORE = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "fonts/dm-sans.woff", "mastery-mark.png", "favicon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const CACHE_VERSION = "exersa-v8";
+const CORE = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "fonts/dm-sans.woff", "fonts/manrope.woff", "mastery-mark.png", "favicon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE_VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
