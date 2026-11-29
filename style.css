@@ -319,3 +319,6 @@ html[data-theme=light] .ld-phone{box-shadow:0 20px 40px rgba(27,26,35,.25)}
 .cb-slot.right circle{stroke:var(--green);stroke-width:3}.cb-slot.wrong circle{stroke:#e5534b;stroke-width:3}.cb-slot:focus-visible circle{stroke:var(--accent);stroke-width:4}
 .cb-sig{font:600 11px system-ui,sans-serif;fill:var(--muted)}
 .cb-pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;min-height:46px}.cb-tok{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;min-width:48px;min-height:44px;font-weight:700}.cb-tok.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.auth-legal{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:var(--muted)}.auth-legal a,.auth-disclaimer a{color:var(--accent)}
+.auth-agree{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:13px;line-height:1.5;color:var(--muted)}.auth-agree input{margin-top:3px;flex:0 0 auto;width:18px;height:18px;accent-color:var(--accent)}.auth-agree a{color:var(--accent)}
+#signup-form label.auth-agree{display:flex;flex-direction:row;align-items:flex-start;gap:10px;margin:14px 0 6px;font-size:13px;line-height:1.5;color:var(--muted)}#signup-form .auth-agree input{width:18px;min-width:18px;height:18px;margin:2px 0 0;padding:0;flex:0 0 18px}
